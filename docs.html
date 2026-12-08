@@ -3,14 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DOCS — 007575.XYZ</title>
-  <meta name="description" content="How 007575.xyz works and how to add a new project subdomain." />
+  <title>GUIDE — 007575.XYZ</title>
+  <meta name="description" content="How to use the 007575.xyz project index: search, tags, statuses and subdomains." />
   <meta name="theme-color" content="#007575" />
+  <meta name="google-adsense-account" content="ca-pub-1552518147897973" />
+  <link rel="canonical" href="https://007575.xyz/docs.html" />
+  <meta property="og:title" content="GUIDE — 007575.XYZ" />
+  <meta property="og:description" content="How to use the 007575.xyz project index: search, tags, statuses and subdomains." />
+  <meta property="og:url" content="https://007575.xyz/docs.html" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,700;6..96,900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1552518147897973"
      crossorigin="anonymous"></script>
 </head>
@@ -19,11 +24,12 @@
 
   <header class="masthead">
     <nav class="mast-left">
-      <a href="index.html#index">PROJECTS</a>
-      <a href="about.html">ABOUT</a>
-      <a href="docs.html">DOCS</a>
+      <a href="/#index">PROJECTS</a>
+      <a href="/notes/">NOTES</a>
+      <a href="/about.html">ABOUT</a>
+      <a href="/docs.html">DOCS</a>
     </nav>
-    <a class="wordmark" href="https://007575.xyz">007575<span class="wm-tld">.XYZ</span></a>
+    <a class="wordmark" href="/">007575<span class="wm-tld">.XYZ</span></a>
     <nav class="mast-right">
       <a class="cta-link" href="https://github.com/HimanshuM685/007575.xyz" target="_blank" rel="noopener noreferrer">SOURCE&nbsp;→</a>
     </nav>
@@ -36,51 +42,45 @@
       <div class="section-head">
         <div class="sh-left">
           <p class="kicker">// HOW&nbsp;IT&nbsp;WORKS</p>
-          <h1 class="display section-title">DOCS</h1>
+          <h1 class="display section-title">GUIDE</h1>
         </div>
       </div>
 
       <div class="rule"></div>
 
-      <table class="doc-table" style="margin-top: 28px;">
-        <tbody>
-          <tr><th>index.html</th><td>Page markup</td></tr>
-          <tr><th>styles.css</th><td>All styling</td></tr>
-          <tr><th>projects.js</th><td>The data&nbsp;— edit this to add/remove projects</td></tr>
-          <tr><th>script.js</th><td>Rendering, search, tag filters, stats</td></tr>
-        </tbody>
-      </table>
+      <article class="legal">
 
-      <p class="kicker" style="margin-top: 40px; margin-bottom: 12px;">// ADDING&nbsp;A&nbsp;PROJECT</p>
-      <div class="terminal">
-        <div class="terminal-tabs">
-          <span class="tab tab-active">PROJECTS.JS</span>
-        </div>
-        <pre class="terminal-body">{
-  subdomain: "myapp",        <span class="doc-comment">// &rarr; myapp.007575.xyz</span>
-  name: "My App",
-  tagline: "One line about it.",
-  tags: ["web", "tool"],     <span class="doc-comment">// powers the filter chips</span>
-  status: "live",            <span class="doc-comment">// "live" | "wip" | "paused"</span>
-  accent: "#6c8cff",         <span class="doc-comment">// optional card tint</span>
-  emoji: "&#128640;",        <span class="doc-comment">// optional icon</span>
-}</pre>
-      </div>
+        <p>This page explains how to find your way around 007575.xyz and what the labels on the index mean.</p>
 
-      <p class="kicker" style="margin-top: 40px; margin-bottom: 12px;">// RUN&nbsp;LOCALLY</p>
-      <div class="terminal">
-        <div class="terminal-tabs">
-          <span class="tab tab-active">SHELL</span>
-        </div>
-        <pre class="terminal-body"><span class="t-prompt">&gt;</span> python3 -m http.server 8000
-<span class="doc-comment"># &rarr; http://localhost:8000</span></pre>
-      </div>
+        <h2>Reading a project card</h2>
+        <p>Each card on the <a href="/#index">index</a> shows a project's name, a one-line description, its main topic and its status. Cards marked <strong>READ</strong> open a written page on this site about the project; from there, a button takes you to the live project on its own subdomain. Cards marked <strong>VISIT</strong> go straight to the subdomain.</p>
 
-      <p class="hero-body" style="max-width: 68ch; margin-top: 40px;">
-        FEATURES:&nbsp;LIVE&nbsp;SEARCH&nbsp;(PRESS&nbsp;/&nbsp;TO&nbsp;FOCUS,&nbsp;ESC&nbsp;TO&nbsp;CLEAR),
-        TAG&nbsp;FILTERING,&nbsp;RESPONSIVE&nbsp;GRID,&nbsp;AND&nbsp;RESPECT&nbsp;FOR
-        PREFERS-REDUCED-MOTION.
-      </p>
+        <h2>Statuses</h2>
+        <table class="doc-table">
+          <tbody>
+          <tr><th>LIVE</th><td>Deployed and responding. You can use it now. Some live projects run on a test network, and their page says so.</td></tr>
+          <tr><th>WIP</th><td>Deployed but still being built. Expect rough edges and changes.</td></tr>
+          <tr><th>PAUSED</th><td>Not currently reachable. Kept on the index because it is expected back; removed if it is not.</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Searching and filtering</h2>
+        <ul>
+          <li>Press <code>/</code> anywhere on the index to jump to the search box, and <code>Esc</code> to clear it. Search matches names, descriptions and tags.</li>
+          <li>Tap a tag chip (for example <code>x402</code> or <code>compute</code>) to show only projects with that tag. Tap it again to clear the filter.</li>
+          <li>The terminal box at the top lists every subdomain; the copy button copies the command shown.</li>
+        </ul>
+
+        <h2>How the subdomains work</h2>
+        <p>Every project is reachable at <code>&lt;name&gt;.007575.xyz</code>. Each runs independently, on whatever hosting suits it, so one project going down does not affect the others or this index. The note <a href="/notes/one-domain-many-prototypes.html">Running many prototypes on one domain</a> explains the set-up in more detail.</p>
+
+        <h2>Test networks and money</h2>
+        <p>Several projects deal with crypto payments. Unless a project page says otherwise, these run on test networks where tokens have no real value, and you should not send real funds to them. Nothing on this site is financial advice.</p>
+
+        <h2>Running the index yourself</h2>
+        <p>The index is plain HTML, CSS and JavaScript with no build step. The source is on <a href="https://github.com/HimanshuM685/007575.xyz" target="_blank" rel="noopener noreferrer">GitHub</a>; clone it and run <code>python3 -m http.server 8000</code> to view it locally. Projects are listed in one file, <code>projects.js</code>.</p>
+
+      </article>
     </section>
   </main>
 
@@ -88,7 +88,7 @@
 
   <footer class="footer">
     <span>&copy;&nbsp;<span id="year"></span>&nbsp;007575.XYZ</span>
-    <span class="foot-mid"><a href="privacy.html">PRIVACY</a></span>
+    <span class="foot-mid"><a href="/privacy.html">PRIVACY</a></span>
     <span>HTML&nbsp;/&nbsp;CSS&nbsp;/&nbsp;JS</span>
   </footer>
 

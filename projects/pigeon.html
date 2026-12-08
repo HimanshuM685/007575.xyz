@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PIGEON — 007575.XYZ</title>
+  <meta name="description" content="Send crypto over SMS and Telegram, with no app to install." />
+  <meta name="theme-color" content="#007575" />
+  <meta name="google-adsense-account" content="ca-pub-1552518147897973" />
+  <link rel="canonical" href="https://007575.xyz/projects/pigeon.html" />
+  <meta property="og:title" content="PIGEON — 007575.XYZ" />
+  <meta property="og:description" content="Send crypto over SMS and Telegram, with no app to install." />
+  <meta property="og:url" content="https://007575.xyz/projects/pigeon.html" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,700;6..96,900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1552518147897973"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <nav class="mast-left">
+      <a href="/#index">PROJECTS</a>
+      <a href="/notes/">NOTES</a>
+      <a href="/about.html">ABOUT</a>
+      <a href="/docs.html">DOCS</a>
+    </nav>
+    <a class="wordmark" href="/">007575<span class="wm-tld">.XYZ</span></a>
+    <nav class="mast-right">
+      <a class="cta-link" href="https://github.com/HimanshuM685/007575.xyz" target="_blank" rel="noopener noreferrer">SOURCE&nbsp;→</a>
+    </nav>
+  </header>
+
+  <div class="rule rule-heavy"></div>
+
+  <main>
+    <section class="index">
+      <div class="section-head">
+        <div class="sh-left">
+          <p class="kicker">// PROJECT&nbsp;&bull;&nbsp;MESSAGING</p>
+          <h1 class="display section-title">PIGEON</h1>
+        </div>
+      </div>
+
+      <div class="rule"></div>
+
+      <article class="legal">
+
+        <p>Pigeon lets anyone create an Algorand wallet and send ALGO using only text messages. It works through a Telegram bot or plain SMS, so there is no app to download, no browser extension, and no seed phrase screen to understand before you can start.</p>
+
+        <h2>Why text messages</h2>
+        <p>Most crypto wallets assume a modern smartphone, a data plan, and a user comfortable with long addresses and recovery phrases. Many people have none of those, but nearly everyone can send a text. Pigeon turns a short command such as <code>send 0.5 algo to +919876543210</code> into a signed, broadcast transaction, and replies with the result.</p>
+
+        <h2>What you can do</h2>
+        <ul>
+          <li><strong>Create or import a wallet</strong> and protect it with a password.</li>
+          <li><strong>Check your balance</strong> and see your address.</li>
+          <li><strong>Send ALGO</strong> to a Telegram username, a phone number, or a normal Algorand address.</li>
+          <li><strong>Look at your last few transactions.</strong></li>
+          <li><strong>Link a phone number</strong> to your Telegram account so both channels share one wallet.</li>
+          <li><strong>Get free testnet ALGO</strong> to try things out.</li>
+        </ul>
+        <p>Commands are written in plain language, and a language model is used to read the intent, so small variations in wording still work. On Telegram the bot also shows tap-able buttons that change depending on whether you already have a wallet.</p>
+
+        <h2>Security choices</h2>
+        <p>Any sensitive action (sending money, exporting your recovery phrase, changing your password) always asks for your password first. The bot tries to delete the message containing your password and reminds you to do the same. Wallet keys are generated with Falcon, a post-quantum signature scheme. An on-chain registry contract on Algorand maps identities to public addresses; no private key or mnemonic is ever stored on-chain.</p>
+
+        <h2>The SMS gateway</h2>
+        <p>SMS can arrive through a hosted gateway service, or through an optional piece of hardware: an ESP32 board with a SIM800L GSM module that acts as a tiny, self-hosted SMS modem. That makes it possible to run the whole system without relying on a commercial SMS provider.</p>
+
+        <h2>Under the hood</h2>
+        <p>The backend is an Express server written in TypeScript that also runs the Telegram bot. It parses commands, manages password-gated secrets, signs transfers and broadcasts them to Algorand. It ships as a Docker image. Pigeon currently runs on Algorand TestNet, so the ALGO it moves has no real-world value.</p>
+
+        <table class="doc-table">
+          <tbody>
+          <tr><th>STATUS</th><td>Live on Algorand TestNet</td></tr>
+          <tr><th>CHANNELS</th><td>Telegram, SMS</td></tr>
+          <tr><th>STACK</th><td>TypeScript, Express, Algorand smart contract, ESP32 firmware</td></tr>
+          <tr><th>KEYS</th><td>Falcon post-quantum signatures</td></tr>
+          </tbody>
+        </table>
+        <p class="cta-row"><a class="cta-link" href="https://pigeon.007575.xyz" target="_blank" rel="noopener noreferrer">OPEN&nbsp;PIGEON.007575.XYZ&nbsp;→</a></p>
+
+      </article>
+    </section>
+  </main>
+
+  <div class="rule rule-heavy"></div>
+
+  <footer class="footer">
+    <span>&copy;&nbsp;<span id="year"></span>&nbsp;007575.XYZ</span>
+    <span class="foot-mid"><a href="/privacy.html">PRIVACY</a></span>
+    <span>HTML&nbsp;/&nbsp;CSS&nbsp;/&nbsp;JS</span>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

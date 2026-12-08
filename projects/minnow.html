@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MINNOW — 007575.XYZ</title>
+  <meta name="description" content="Live jobs and internships, matched to you." />
+  <meta name="theme-color" content="#007575" />
+  <meta name="google-adsense-account" content="ca-pub-1552518147897973" />
+  <link rel="canonical" href="https://007575.xyz/projects/minnow.html" />
+  <meta property="og:title" content="MINNOW — 007575.XYZ" />
+  <meta property="og:description" content="Live jobs and internships, matched to you." />
+  <meta property="og:url" content="https://007575.xyz/projects/minnow.html" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,700;6..96,900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1552518147897973"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <nav class="mast-left">
+      <a href="/#index">PROJECTS</a>
+      <a href="/notes/">NOTES</a>
+      <a href="/about.html">ABOUT</a>
+      <a href="/docs.html">DOCS</a>
+    </nav>
+    <a class="wordmark" href="/">007575<span class="wm-tld">.XYZ</span></a>
+    <nav class="mast-right">
+      <a class="cta-link" href="https://github.com/HimanshuM685/007575.xyz" target="_blank" rel="noopener noreferrer">SOURCE&nbsp;→</a>
+    </nav>
+  </header>
+
+  <div class="rule rule-heavy"></div>
+
+  <main>
+    <section class="index">
+      <div class="section-head">
+        <div class="sh-left">
+          <p class="kicker">// PROJECT&nbsp;&bull;&nbsp;JOBS</p>
+          <h1 class="display section-title">MINNOW</h1>
+        </div>
+      </div>
+
+      <div class="rule"></div>
+
+      <article class="legal">
+
+        <p>Minnow is a job and internship finder that reads live careers pages instead of a stale, scraped database. You describe what you want (a role, a field, a location, how much experience you have) and optionally add a resume. Minnow then goes out to the web, finds current openings, reads them, and hands back a short, ranked list with a real application link and a plain reason why each one fits.</p>
+
+        <h2>The problem it solves</h2>
+        <p>Job hunting usually means opening the same twenty careers pages every week, scrolling past roles that closed a month ago, and copying links into a spreadsheet. Aggregator sites help, but they lag behind the source and fill up with listings that no longer exist. Most companies post on an applicant tracking system such as Greenhouse, Lever, Ashby or Workable, or on their own careers page. That is where the truth lives, so that is where Minnow looks.</p>
+
+        <h2>How a hunt works</h2>
+        <p>Each hunt runs in three stages, and each stage uses a different web tool:</p>
+        <ol>
+          <li><strong>Search discovers.</strong> Minnow searches for careers and ATS pages that match your role and location.</li>
+          <li><strong>Fetch reads.</strong> Each page it found is fetched and turned into clean text, and the useful details (title, team, location, link) are extracted.</li>
+          <li><strong>An agent navigates, only when needed.</strong> Some careers pages hide openings behind filters or buttons. For those, a browser agent clicks through. Because that step is slower and costs more, it only runs when a plain fetch is not enough.</li>
+        </ol>
+        <p>The openings are then scored against your preferences and any skills found in your resume. The shortlist shows a match percentage and a short explanation, for example that a role asks for SQL and your resume mentions it. Nothing on the shortlist is invented: every entry comes from a page that was live when the hunt ran.</p>
+
+        <h2>Accounts and limits</h2>
+        <p>Sign-in uses Google or email and password. Your preferences and past shortlists are saved to your account so you can run the same hunt again next week. New accounts get a number of free hunts with no card required, and you can bring your own TinyFish API key if you want to run more.</p>
+
+        <h2>Under the hood</h2>
+        <p>Minnow is one Next.js App Router application backed by Neon Postgres, with authentication handled by Neon's managed Better Auth. The code is split so the parts that matter can be tested on their own: a pure core package handles discovery, URL normalisation, extraction and matching, while a separate database package holds the SQL migration and parameterised queries. All calls to the web tools live in one file, which keeps the paid, network-bound code easy to find and audit.</p>
+
+        <table class="doc-table">
+          <tbody>
+          <tr><th>STATUS</th><td>Live</td></tr>
+          <tr><th>STACK</th><td>Next.js&nbsp;16, Neon&nbsp;Postgres, Better&nbsp;Auth, TinyFish APIs</td></tr>
+          <tr><th>FOR</th><td>Students and early-career job seekers</td></tr>
+          <tr><th>COST</th><td>Free hunts on sign-up, then bring your own key</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Who it is for</h2>
+        <p>Minnow is built for students and early-career people who are applying widely and cannot afford to miss a fresh posting, but who also do not want to spend every evening refreshing careers pages. It is most useful when you already know roughly what you want and need help finding where it is listed today.</p>
+        <p class="cta-row"><a class="cta-link" href="https://minnow.007575.xyz" target="_blank" rel="noopener noreferrer">OPEN&nbsp;MINNOW.007575.XYZ&nbsp;→</a></p>
+
+      </article>
+    </section>
+  </main>
+
+  <div class="rule rule-heavy"></div>
+
+  <footer class="footer">
+    <span>&copy;&nbsp;<span id="year"></span>&nbsp;007575.XYZ</span>
+    <span class="foot-mid"><a href="/privacy.html">PRIVACY</a></span>
+    <span>HTML&nbsp;/&nbsp;CSS&nbsp;/&nbsp;JS</span>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

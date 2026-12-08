@@ -80,9 +80,13 @@
   function cardFor(p, idx) {
     var a = document.createElement("a");
     a.className = "card";
-    a.href = urlFor(p);
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
+    if (p.page) {
+      a.href = "/projects/" + p.subdomain + ".html";
+    } else {
+      a.href = urlFor(p);
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    }
 
     var host = p.subdomain + "." + ROOT_DOMAIN;
     var st = (p.status || "live");
@@ -99,7 +103,7 @@
       '<p class="card-tagline">' + escapeHtml(p.tagline || "") + "</p>" +
       '<div class="card-foot">' +
         '<span class="card-host">' + escapeHtml(host) + "</span>" +
-        '<span class="card-go">VISIT&nbsp;&rarr;</span>' +
+        '<span class="card-go">' + (p.page ? "READ" : "VISIT") + '&nbsp;&rarr;</span>' +
       "</div>";
 
     return a;

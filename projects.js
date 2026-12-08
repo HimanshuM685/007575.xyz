@@ -8,22 +8,25 @@
  *   tagline    – one-line description (mono caption)
  *   tags       – array of strings used for filtering
  *   status     – "live" | "wip" | "paused"
+ *   page       – true if /projects/<subdomain>.html exists (card links there)
  *   motif      – "sun" | "orbit" | "compass" | "eye"  (engraving emblem). Optional.
  */
 window.PROJECTS = [
   {
     subdomain: "blockoff",
-    name: "Blockoff",
-    tagline: "Block out distractions. Focus on what matters.",
-    tags: ["productivity", "web"],
+    page: true,
+    name: "BlockOff",
+    tagline: "Send blockchain transactions offline, over a Bluetooth mesh.",
+    tags: ["mesh", "mobile", "web3"],
     status: "live",
     motif: "compass",
   },
   {
     subdomain: "pigeon",
+    page: true,
     name: "Pigeon",
-    tagline: "Lightweight messaging & delivery experiment.",
-    tags: ["messaging", "web"],
+    tagline: "Send crypto over SMS and Telegram. No app needed.",
+    tags: ["messaging", "web3"],
     status: "live",
     motif: "orbit",
   },
@@ -37,14 +40,16 @@ window.PROJECTS = [
   },
   {
     subdomain: "tendril",
+    page: true,
     name: "Tendril",
-    tagline: "Connected threads, branching experiments.",
-    tags: ["utility", "web"],
+    tagline: "Rent real compute by the second, paid over x402.",
+    tags: ["compute", "x402", "web3"],
     status: "live",
     motif: "orbit",
   },
   {
     subdomain: "minnow",
+    page: true,
     name: "Minnow",
     tagline: "Live jobs and internships, matched to you.",
     tags: ["jobs", "web"],
@@ -56,11 +61,12 @@ window.PROJECTS = [
     name: "Fallow",
     tagline: "Prepaid compute, metered in XLM.",
     tags: ["compute", "web3"],
-    status: "live",
+    status: "paused",
     motif: "sun",
   },
   {
     subdomain: "tinyx402",
+    page: true,
     name: "tinyx402",
     tagline: "Web agents paid per request in USDC or USDT via x402. No API keys.",
     tags: ["x402", "api", "web3"],
@@ -69,6 +75,7 @@ window.PROJECTS = [
   },
   {
     subdomain: "arc",
+    page: true,
     name: "Arc Facilitator",
     tagline: "Gasless x402 USDC payments on Arc. No custody.",
     tags: ["x402", "web3"],
@@ -77,6 +84,7 @@ window.PROJECTS = [
   },
   {
     subdomain: "whitechain",
+    page: true,
     name: "Whitechain Facilitator",
     tagline: "Gasless x402 USDT payments on Whitechain. No custody.",
     tags: ["x402", "web3"],

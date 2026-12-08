@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLOCKOFF — 007575.XYZ</title>
+  <meta name="description" content="Send blockchain transactions with no internet, over a Bluetooth mesh." />
+  <meta name="theme-color" content="#007575" />
+  <meta name="google-adsense-account" content="ca-pub-1552518147897973" />
+  <link rel="canonical" href="https://007575.xyz/projects/blockoff.html" />
+  <meta property="og:title" content="BLOCKOFF — 007575.XYZ" />
+  <meta property="og:description" content="Send blockchain transactions with no internet, over a Bluetooth mesh." />
+  <meta property="og:url" content="https://007575.xyz/projects/blockoff.html" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,700;6..96,900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1552518147897973"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <nav class="mast-left">
+      <a href="/#index">PROJECTS</a>
+      <a href="/notes/">NOTES</a>
+      <a href="/about.html">ABOUT</a>
+      <a href="/docs.html">DOCS</a>
+    </nav>
+    <a class="wordmark" href="/">007575<span class="wm-tld">.XYZ</span></a>
+    <nav class="mast-right">
+      <a class="cta-link" href="https://github.com/HimanshuM685/007575.xyz" target="_blank" rel="noopener noreferrer">SOURCE&nbsp;→</a>
+    </nav>
+  </header>
+
+  <div class="rule rule-heavy"></div>
+
+  <main>
+    <section class="index">
+      <div class="section-head">
+        <div class="sh-left">
+          <p class="kicker">// PROJECT&nbsp;&bull;&nbsp;MESH</p>
+          <h1 class="display section-title">BLOCKOFF</h1>
+        </div>
+      </div>
+
+      <div class="rule"></div>
+
+      <article class="legal">
+
+        <p>BlockOff is a mobile app and protocol for sending blockchain transactions when your phone has no internet connection. Instead of going straight to the network, a signed transaction hops from phone to phone over Bluetooth Low Energy until it reaches a device that is online, which then submits it to the chain.</p>
+
+        <h2>The problem</h2>
+        <p>Every blockchain wallet assumes you are connected. In places with weak coverage, during a network outage, or after a disaster, that assumption fails right when people may most need to move money. Signing a transaction does not actually need the internet; only broadcasting it does. BlockOff separates the two.</p>
+
+        <h2>How the mesh works</h2>
+        <p>Every device running BlockOff can play one of three roles:</p>
+        <ul>
+          <li><strong>Originator:</strong> creates and signs a new transaction.</li>
+          <li><strong>Relay:</strong> receives packets from nearby phones and passes them on, extending the reach of the network.</li>
+          <li><strong>Gateway:</strong> any phone that has internet. It reassembles the transaction and submits it to the blockchain.</li>
+        </ul>
+        <p>A transaction can therefore travel sender → relay → gateway → chain without the sender ever going online.</p>
+
+        <h2>Fitting a transaction into Bluetooth</h2>
+        <p>A Bluetooth advertisement packet carries only 31 bytes, and a signed transaction is far larger. BlockOff splits each payload into numbered fragments, sends them as a stream, and reassembles them on the other side, checking that every piece arrived before passing the transaction on. Relays forward fragments without needing to understand them, which keeps the relay role cheap for battery and memory.</p>
+
+        <h2>Gasless by design</h2>
+        <p>An offline sender usually cannot pay gas in a way that is guaranteed to still be valid when the transaction lands. BlockOff uses EIP-3009 signed authorisations, which let the sender sign a token transfer as a message. The gateway, or a service behind it, submits that message on-chain and pays the fee. The sender's signature fixes the amount, recipient and expiry, so whoever relays it cannot change it.</p>
+
+        <h2>Platforms</h2>
+        <p>The app is built with React Native and Expo, so it runs on Android and iOS, with a web build for demos. Full Bluetooth support needs a native build; on the web and in Expo Go the Bluetooth layer is simulated so the rest of the app can still be tried. It targets EVM-compatible chains.</p>
+
+        <table class="doc-table">
+          <tbody>
+          <tr><th>STATUS</th><td>Live demo</td></tr>
+          <tr><th>TRANSPORT</th><td>Bluetooth Low Energy mesh</td></tr>
+          <tr><th>STACK</th><td>React Native, Expo, EVM smart contracts</td></tr>
+          <tr><th>STANDARD</th><td>EIP-3009 gasless transfers</td></tr>
+          </tbody>
+        </table>
+        <p class="cta-row"><a class="cta-link" href="https://blockoff.007575.xyz" target="_blank" rel="noopener noreferrer">OPEN&nbsp;BLOCKOFF.007575.XYZ&nbsp;→</a></p>
+
+      </article>
+    </section>
+  </main>
+
+  <div class="rule rule-heavy"></div>
+
+  <footer class="footer">
+    <span>&copy;&nbsp;<span id="year"></span>&nbsp;007575.XYZ</span>
+    <span class="foot-mid"><a href="/privacy.html">PRIVACY</a></span>
+    <span>HTML&nbsp;/&nbsp;CSS&nbsp;/&nbsp;JS</span>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

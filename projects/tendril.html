@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TENDRIL — 007575.XYZ</title>
+  <meta name="description" content="Rent real compute by the second, paid over x402 on Algorand." />
+  <meta name="theme-color" content="#007575" />
+  <meta name="google-adsense-account" content="ca-pub-1552518147897973" />
+  <link rel="canonical" href="https://007575.xyz/projects/tendril.html" />
+  <meta property="og:title" content="TENDRIL — 007575.XYZ" />
+  <meta property="og:description" content="Rent real compute by the second, paid over x402 on Algorand." />
+  <meta property="og:url" content="https://007575.xyz/projects/tendril.html" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,700;6..96,900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1552518147897973"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <nav class="mast-left">
+      <a href="/#index">PROJECTS</a>
+      <a href="/notes/">NOTES</a>
+      <a href="/about.html">ABOUT</a>
+      <a href="/docs.html">DOCS</a>
+    </nav>
+    <a class="wordmark" href="/">007575<span class="wm-tld">.XYZ</span></a>
+    <nav class="mast-right">
+      <a class="cta-link" href="https://github.com/HimanshuM685/007575.xyz" target="_blank" rel="noopener noreferrer">SOURCE&nbsp;→</a>
+    </nav>
+  </header>
+
+  <div class="rule rule-heavy"></div>
+
+  <main>
+    <section class="index">
+      <div class="section-head">
+        <div class="sh-left">
+          <p class="kicker">// PROJECT&nbsp;&bull;&nbsp;COMPUTE</p>
+          <h1 class="display section-title">TENDRIL</h1>
+        </div>
+      </div>
+
+      <div class="rule"></div>
+
+      <article class="legal">
+
+        <p>Tendril is a marketplace where anyone can rent out the spare CPU, RAM or GPU of their own computer, and anyone else (a person or an autonomous AI agent) can rent it by the second. Payment uses the x402 protocol with USDC on Algorand. There is no subscription and no account to create before the first rental: the payment itself is the identity.</p>
+
+        <h2>Why it exists</h2>
+        <p>Decentralised compute networks mostly target data centres. Tendril aims at individuals: a gaming PC that sits idle at night, or a workstation with a good GPU between projects. It also aims at software agents, which cannot fill in a sign-up form or enter a card number but can sign a payment. Tendril tries to make the smallest useful unit of compute (a few minutes on one machine) cheap to buy and safe to sell.</p>
+
+        <h2>How renting works</h2>
+        <ol>
+          <li><strong>Top up.</strong> Connect an Algorand wallet such as Pera, Lute or Defly and deposit USDC once. A facilitator sponsors the network fee, so you need USDC and no ALGO at all.</li>
+          <li><strong>Pick a node.</strong> The explorer lists online machines with their cores, memory, GPU and price per hour. Browsing is free.</li>
+          <li><strong>SSH in.</strong> Renting starts a metered SSH session and gives you a ready-to-copy connect command. When you release the lease, you pay only for the seconds you used.</li>
+        </ol>
+        <p>For short jobs there is also a run endpoint: send a script, pay a flat price, and get the output back without opening a shell.</p>
+
+        <h2>Why it is safe to contribute</h2>
+        <p>The safety boundary for contributors is not a permissions system but a throwaway container. A renter never gets the host's files or accounts. Each lease runs in a fresh Docker sandbox as an unprivileged user, with every Linux capability dropped, a read-only image, and a small RAM-backed scratch area as the only writable space. No host folders are mounted. A guard sidecar blocks the contributor's own machine, local network and cloud metadata endpoints, while leaving the public internet reachable. There are hard caps on CPU, memory, processes and file size, and the whole container is destroyed the moment the lease ends.</p>
+
+        <h2>How the money moves</h2>
+        <p>Every payable endpoint answers an unpaid request with HTTP 402 and an exact price in USDC. The client signs, the request is retried, and the backend does the work. Contributors earn on every closed lease, minus a small platform fee, and can withdraw their balance to their own wallet whenever they choose. Balances, charges and withdrawals are recorded in Postgres.</p>
+
+        <table class="doc-table">
+          <tbody>
+          <tr><th>STATUS</th><td>Live</td></tr>
+          <tr><th>CHAIN</th><td>Algorand, USDC via x402</td></tr>
+          <tr><th>STACK</th><td>Express, socket.io, Neon&nbsp;Postgres, Next.js, Docker</td></tr>
+          <tr><th>FOR</th><td>Individuals with spare hardware, and AI agents that need compute</td></tr>
+          </tbody>
+        </table>
+        <p class="cta-row"><a class="cta-link" href="https://tendril.007575.xyz" target="_blank" rel="noopener noreferrer">OPEN&nbsp;TENDRIL.007575.XYZ&nbsp;→</a></p>
+
+      </article>
+    </section>
+  </main>
+
+  <div class="rule rule-heavy"></div>
+
+  <footer class="footer">
+    <span>&copy;&nbsp;<span id="year"></span>&nbsp;007575.XYZ</span>
+    <span class="foot-mid"><a href="/privacy.html">PRIVACY</a></span>
+    <span>HTML&nbsp;/&nbsp;CSS&nbsp;/&nbsp;JS</span>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

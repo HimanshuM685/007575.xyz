@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RUNNING MANY PROTOTYPES ON ONE DOMAIN — 007575.XYZ</title>
+  <meta name="description" content="How 007575.xyz gives every project its own subdomain, and what that costs." />
+  <meta name="theme-color" content="#007575" />
+  <meta name="google-adsense-account" content="ca-pub-1552518147897973" />
+  <link rel="canonical" href="https://007575.xyz/notes/one-domain-many-prototypes.html" />
+  <meta property="og:title" content="RUNNING MANY PROTOTYPES ON ONE DOMAIN — 007575.XYZ" />
+  <meta property="og:description" content="How 007575.xyz gives every project its own subdomain, and what that costs." />
+  <meta property="og:url" content="https://007575.xyz/notes/one-domain-many-prototypes.html" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,700;6..96,900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1552518147897973"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <nav class="mast-left">
+      <a href="/#index">PROJECTS</a>
+      <a href="/notes/">NOTES</a>
+      <a href="/about.html">ABOUT</a>
+      <a href="/docs.html">DOCS</a>
+    </nav>
+    <a class="wordmark" href="/">007575<span class="wm-tld">.XYZ</span></a>
+    <nav class="mast-right">
+      <a class="cta-link" href="https://github.com/HimanshuM685/007575.xyz" target="_blank" rel="noopener noreferrer">SOURCE&nbsp;→</a>
+    </nav>
+  </header>
+
+  <div class="rule rule-heavy"></div>
+
+  <main>
+    <section class="index">
+      <div class="section-head">
+        <div class="sh-left">
+          <p class="kicker">// NOTE&nbsp;&bull;&nbsp;9&nbsp;DEC&nbsp;2026</p>
+          <h1 class="display section-title">RUNNING MANY PROTOTYPES ON ONE DOMAIN</h1>
+        </div>
+      </div>
+
+      <div class="rule"></div>
+
+      <article class="legal">
+
+        <p>Everything listed on this site lives at its own address under 007575.xyz: <code>minnow.007575.xyz</code>, <code>tendril.007575.xyz</code>, and so on. The home page is just an index of them. This note explains why it is set up that way and what I learned keeping it running.</p>
+
+        <h2>Why subdomains instead of paths</h2>
+        <p>Putting each project under a path such as <code>007575.xyz/minnow</code> looks simpler, but it ties every project to one server and one framework. A Next.js app, a static page, an Express API and a self-hosted tool all want to own the root of their address. Subdomains let each project live wherever suits it (a container on a small VPS, a serverless platform, GitHub Pages) while still sharing one memorable name. Cookies and storage are also separated by origin, so one prototype cannot accidentally read another's session.</p>
+
+        <h2>DNS and certificates</h2>
+        <p>Each subdomain is one DNS record pointing wherever that project runs. HTTPS is the part that needs thought. Issuing a separate certificate for each name works, but every certificate is published in public Certificate Transparency logs, which means anyone can list your subdomains, including the ones you have not announced. A wildcard certificate for <code>*.007575.xyz</code> covers every name with one certificate and keeps the list private. I use a mix, and found out the hard way that when I audit which projects exist, the logs only show the names that have their own certificate. The rest have to be checked directly.</p>
+
+        <h2>Keeping the index honest</h2>
+        <p>An index of projects goes stale quickly. A prototype gets shut down, a server is moved, a domain starts returning errors. To keep the list here truthful, I periodically request every subdomain and look at the response:</p>
+        <ul>
+          <li><strong>200</strong>: live, and stays on the index.</li>
+          <li><strong>502 / 526</strong>: the proxy cannot reach the app, or the app's certificate is invalid. Something needs fixing before it is listed.</li>
+          <li><strong>404</strong> or no answer: the project has gone, and comes off the index or is marked paused.</li>
+        </ul>
+        <p>Not every subdomain is a project, either. Some host private tools, back-end APIs or infrastructure. Those stay off the public index on purpose.</p>
+
+        <h2>The index itself</h2>
+        <p>The home page is plain HTML, CSS and a little JavaScript, hosted on GitHub Pages, with no build step. The list of projects is a single JavaScript file; adding a project means adding one object to it. Each project also has a written page on this site explaining what it is and how it works, so the index is useful even when you have never heard of the project before.</p>
+
+        <h2>What it costs</h2>
+        <p>One domain registration, a few DNS records, and whatever each project needs to run. The real cost is attention. Every live subdomain is a promise that something works there, so the index is only worth having if it is checked and pruned regularly.</p>
+
+      </article>
+    </section>
+  </main>
+
+  <div class="rule rule-heavy"></div>
+
+  <footer class="footer">
+    <span>&copy;&nbsp;<span id="year"></span>&nbsp;007575.XYZ</span>
+    <span class="foot-mid"><a href="/privacy.html">PRIVACY</a></span>
+    <span>HTML&nbsp;/&nbsp;CSS&nbsp;/&nbsp;JS</span>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

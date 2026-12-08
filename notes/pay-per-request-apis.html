@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SELLING AN API WITHOUT API KEYS — 007575.XYZ</title>
+  <meta name="description" content="What changes when the payment is the credential, from building tinyx402." />
+  <meta name="theme-color" content="#007575" />
+  <meta name="google-adsense-account" content="ca-pub-1552518147897973" />
+  <link rel="canonical" href="https://007575.xyz/notes/pay-per-request-apis.html" />
+  <meta property="og:title" content="SELLING AN API WITHOUT API KEYS — 007575.XYZ" />
+  <meta property="og:description" content="What changes when the payment is the credential, from building tinyx402." />
+  <meta property="og:url" content="https://007575.xyz/notes/pay-per-request-apis.html" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,700;6..96,900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1552518147897973"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <nav class="mast-left">
+      <a href="/#index">PROJECTS</a>
+      <a href="/notes/">NOTES</a>
+      <a href="/about.html">ABOUT</a>
+      <a href="/docs.html">DOCS</a>
+    </nav>
+    <a class="wordmark" href="/">007575<span class="wm-tld">.XYZ</span></a>
+    <nav class="mast-right">
+      <a class="cta-link" href="https://github.com/HimanshuM685/007575.xyz" target="_blank" rel="noopener noreferrer">SOURCE&nbsp;→</a>
+    </nav>
+  </header>
+
+  <div class="rule rule-heavy"></div>
+
+  <main>
+    <section class="index">
+      <div class="section-head">
+        <div class="sh-left">
+          <p class="kicker">// NOTE&nbsp;&bull;&nbsp;9&nbsp;DEC&nbsp;2026</p>
+          <h1 class="display section-title">SELLING AN API WITHOUT API KEYS</h1>
+        </div>
+      </div>
+
+      <div class="rule"></div>
+
+      <article class="legal">
+
+        <p>Most paid APIs work the same way. You sign up, verify an email, add a card, generate a key, paste it into an environment variable, and receive a bill at the end of the month. <a href="/projects/tinyx402.html">tinyx402</a> drops every one of those steps. A request carries a signed payment for exactly that request, and the signature is the only credential. These are notes on what that changes, for better and worse.</p>
+
+        <h2>Who benefits</h2>
+        <p>The clearest winner is software that acts on its own. An AI agent cannot complete a sign-up flow, but it can hold a small balance and sign a payment. The second winner is anyone trying something once: a single search for one cent is cheaper, in time, than creating an account you will never use again.</p>
+
+        <h2>Pricing has to be honest and small</h2>
+        <p>With per-request billing, every price is visible at the moment of use, in the 402 response. That pushes towards simple, flat prices: one cent for a search, a cent and a half for a page fetch, five cents for a browser agent run. Anything with a variable cost, such as a dataset whose size depends on the number of rows requested, is priced per unit so the caller can calculate the total before paying.</p>
+
+        <h2>Don't charge for failures</h2>
+        <p>The verify-then-settle design of x402 makes a fair rule easy to keep: if the request fails, never settle. tinyx402 only settles after the upstream call succeeds, so a timeout or an error costs the caller nothing. Long jobs are the one exception that needs care. A research report can take many minutes, so it settles when the job is accepted, and progress is then read from free status endpoints rather than another paid call.</p>
+
+        <h2>Making the chain explicit</h2>
+        <p>An early question was how to support more than one chain without surprising callers. The answer was to put the chain in the URL: <code>/api/arc/v1/search</code> quotes USDC on Arc and <code>/api/whitechain/v1/search</code> quotes USDT on Whitechain. Each 402 quotes exactly one asset. Switching chains means changing the prefix and nothing else, and both tokens use six decimals so prices are identical in base units.</p>
+
+        <h2>The sharp edges</h2>
+        <ul>
+          <li><strong>Signing domains.</strong> Each token's EIP-712 domain has its own name and version. Sign with the wrong one and the signature recovers to a different address, so verification fails with no transaction to look at. The fix is to always take the domain from the 402 response rather than hard-coding it.</li>
+          <li><strong>Client spend limits.</strong> The standard x402 client only signs for tokens it knows. A less common token must be explicitly allowed, along with a maximum amount per payment. That is a good default, but it surprises people the first time.</li>
+          <li><strong>No bill means no dispute process.</strong> Each payment is final. That suits machine callers but puts more weight on fair pricing and on never charging for failures.</li>
+        </ul>
+
+        <h2>Showing the work</h2>
+        <p>Because the flow is unfamiliar, tinyx402 includes a playground that shows each step live: the 402, the signature, the retry and the settlement with its transaction hash. Watching it once explains the protocol better than any amount of documentation.</p>
+
+      </article>
+    </section>
+  </main>
+
+  <div class="rule rule-heavy"></div>
+
+  <footer class="footer">
+    <span>&copy;&nbsp;<span id="year"></span>&nbsp;007575.XYZ</span>
+    <span class="foot-mid"><a href="/privacy.html">PRIVACY</a></span>
+    <span>HTML&nbsp;/&nbsp;CSS&nbsp;/&nbsp;JS</span>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HOW A GASLESS X402 PAYMENT ACTUALLY SETTLES — 007575.XYZ</title>
+  <meta name="description" content="What happens between an HTTP 402 and an on-chain receipt, and why the payer never pays gas." />
+  <meta name="theme-color" content="#007575" />
+  <meta name="google-adsense-account" content="ca-pub-1552518147897973" />
+  <link rel="canonical" href="https://007575.xyz/notes/x402-facilitators.html" />
+  <meta property="og:title" content="HOW A GASLESS X402 PAYMENT ACTUALLY SETTLES — 007575.XYZ" />
+  <meta property="og:description" content="What happens between an HTTP 402 and an on-chain receipt, and why the payer never pays gas." />
+  <meta property="og:url" content="https://007575.xyz/notes/x402-facilitators.html" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,700;6..96,900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1552518147897973"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <nav class="mast-left">
+      <a href="/#index">PROJECTS</a>
+      <a href="/notes/">NOTES</a>
+      <a href="/about.html">ABOUT</a>
+      <a href="/docs.html">DOCS</a>
+    </nav>
+    <a class="wordmark" href="/">007575<span class="wm-tld">.XYZ</span></a>
+    <nav class="mast-right">
+      <a class="cta-link" href="https://github.com/HimanshuM685/007575.xyz" target="_blank" rel="noopener noreferrer">SOURCE&nbsp;→</a>
+    </nav>
+  </header>
+
+  <div class="rule rule-heavy"></div>
+
+  <main>
+    <section class="index">
+      <div class="section-head">
+        <div class="sh-left">
+          <p class="kicker">// NOTE&nbsp;&bull;&nbsp;9&nbsp;DEC&nbsp;2026</p>
+          <h1 class="display section-title">HOW A GASLESS X402 PAYMENT ACTUALLY SETTLES</h1>
+        </div>
+      </div>
+
+      <div class="rule"></div>
+
+      <article class="legal">
+
+        <p>Two of the services on this site, the <a href="/projects/arc.html">Arc</a> and <a href="/projects/whitechain.html">Whitechain</a> facilitators, exist to do one narrow job: take a payment someone has signed and turn it into a real transfer on a blockchain. This note walks through that job end to end, because the moving parts are easy to blur together.</p>
+
+        <h2>Status code 402</h2>
+        <p>HTTP has had a "402 Payment Required" status since the 1990s, reserved for a future that never quite arrived. The x402 protocol gives it a concrete meaning. When a client calls a paid endpoint without paying, the server answers 402 and includes a header describing what it wants: which network, which token, how much, and which address should receive it. Nothing else about the API changes. It is still a normal GET or POST.</p>
+
+        <h2>Signing is not sending</h2>
+        <p>The client's next step is where the gas question disappears. Instead of building and broadcasting a token transfer, which would need the chain's native token for fees, the wallet signs a structured message under <strong>EIP-3009</strong>. That message says: move this amount, from me, to this address, valid between these times, with this one-time nonce. Signing a message is free and happens offline. The client attaches the signature to the same request and sends it again.</p>
+        <p>The details of the message matter. Because the recipient and amount are inside the signature, nobody who handles it later can redirect the money or change the price. Because there is an expiry and a nonce, it cannot be replayed tomorrow or submitted twice.</p>
+
+        <h2>Verify, do the work, settle</h2>
+        <p>The API server does not talk to the chain itself. It forwards the signed payment to a facilitator in two calls:</p>
+        <ol>
+          <li><strong>/verify</strong>: the facilitator recovers the signer from the signature, checks that they have the balance, and simulates the transfer with a read-only call. If anything is wrong it says so now, before any work is done.</li>
+          <li>The API runs its handler and produces the response.</li>
+          <li><strong>/settle</strong>: the facilitator submits <code>transferWithAuthorization</code> to the token contract, paying the gas from its own wallet, and returns the transaction hash. The API sends that hash back to the client in a receipt header alongside the content.</li>
+        </ol>
+        <p>Splitting verify and settle lets an API refuse to charge for a request that failed. tinyx402, for example, never settles a call that ended in an error.</p>
+
+        <h2>What the facilitator cannot do</h2>
+        <p>A facilitator never holds the funds. The transfer goes directly from the payer to the merchant inside the token contract. All the facilitator decides is <em>whether</em> to submit a signature it was handed. That is why a merchant can use a public facilitator without trusting it with money: the worst it can do is refuse to settle.</p>
+
+        <h2>What the facilitator must protect</h2>
+        <p>The real risk runs the other way. A service that pays gas on behalf of strangers can be made to spend that gas. The defences are dull but necessary: only allowlisted tokens (so nobody can hand it a fake token that burns fees), a minimum payment size, rate limits, a balance check on the signer before each settle, and keeping only a modest amount of gas money in the hot wallet. These checks run cheapest first, so most abuse is rejected before a single RPC call is made.</p>
+
+        <h2>One chain is different</h2>
+        <p>On Whitechain the gas token (WBT) and the payment token (USDT) are different, so "gasless" plainly means the payer holds no WBT. On Arc, USDC is both the payment and the gas token, so the payer always holds the gas asset. The useful claim there is narrower and checkable: the payer's balance drops by exactly the signed amount, never more.</p>
+
+      </article>
+    </section>
+  </main>
+
+  <div class="rule rule-heavy"></div>
+
+  <footer class="footer">
+    <span>&copy;&nbsp;<span id="year"></span>&nbsp;007575.XYZ</span>
+    <span class="foot-mid"><a href="/privacy.html">PRIVACY</a></span>
+    <span>HTML&nbsp;/&nbsp;CSS&nbsp;/&nbsp;JS</span>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
