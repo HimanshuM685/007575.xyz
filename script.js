@@ -90,20 +90,20 @@
 
     var host = p.subdomain + "." + ROOT_DOMAIN;
     var st = (p.status || "live");
-    var stLabel = st === "wip" ? "WIP" : st === "paused" ? "PAUSED" : "LIVE";
-    var primaryTag = (p.tags && p.tags[0]) ? p.tags[0].toUpperCase() : "WEB";
+    var stLabel = st === "wip" ? "In progress" : st === "paused" ? "Paused" : "Live";
+    var primaryTag = (p.tags && p.tags[0]) ? p.tags[0] : "web";
 
     a.innerHTML =
-      '<div class="card-index">' +
-        "<span>#" + pad2(idx + 1) + "&nbsp;&middot;&nbsp;" + escapeHtml(primaryTag) + "</span>" +
+      '<div class="emblem">' + emblem(p.motif) + "</div>" +
+      '<div class="card-meta">' +
+        "<span>" + escapeHtml(primaryTag) + "</span>" +
         '<span class="tag-box ' + (st === "live" ? "is-live" : "") + '">' + stLabel + "</span>" +
       "</div>" +
-      '<div class="emblem" style="color:var(--blue)">' + emblem(p.motif) + "</div>" +
       '<h3 class="card-name">' + escapeHtml(p.name) + "</h3>" +
       '<p class="card-tagline">' + escapeHtml(p.tagline || "") + "</p>" +
       '<div class="card-foot">' +
         '<span class="card-host">' + escapeHtml(host) + "</span>" +
-        '<span class="card-go">' + (p.page ? "READ" : "VISIT") + '&nbsp;&rarr;</span>' +
+        '<span class="card-go">' + (p.page ? "Read" : "Visit") + "&nbsp;&rarr;</span>" +
       "</div>";
 
     return a;
@@ -134,7 +134,7 @@
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "chip" + (t === "all" ? " chip-active" : "");
-      btn.textContent = t === "all" ? "ALL" : t.toUpperCase();
+      btn.textContent = t === "all" ? "All" : t;
       btn.addEventListener("click", function () {
         activeTag = t;
         Array.prototype.forEach.call(filtersEl.querySelectorAll(".chip"), function (c) {
@@ -160,10 +160,10 @@
     if (copyBtn && navigator.clipboard) {
       copyBtn.addEventListener("click", function () {
         navigator.clipboard.writeText("ls -1 *.007575.xyz").then(function () {
-          copyBtn.textContent = "COPIED";
+          copyBtn.textContent = "Copied";
           copyBtn.classList.add("done");
           setTimeout(function () {
-            copyBtn.textContent = "COPY";
+            copyBtn.textContent = "Copy";
             copyBtn.classList.remove("done");
           }, 1400);
         });
@@ -186,9 +186,43 @@
     }
   });
 
+  // ---- latest Lost Docs articles (progressive enhancement) -----------------
+  // The section already has crawlable links. If the feed loads, show the 3 newest
+  // articles above them. Any failure (offline, CORS, empty feed) is silently ignored.
+  function loadArticles() {
+    var feed = document.getElementById("feed");
+    if (!feed || !window.fetch || !window.DOMParser) return;
+    fetch("https://article.007575.xyz/rss.xml", { mode: "cors" })
+      .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
+      .then(function (xml) {
+        var doc = new DOMParser().parseFromString(xml, "application/xml");
+        var items = Array.prototype.slice.call(doc.querySelectorAll("item"), 0, 3);
+        items.forEach(function (it) {
+          var link = it.querySelector("link"), title = it.querySelector("title"), desc = it.querySelector("description");
+          if (!link || !title) return;
+          var url = link.textContent.trim();
+          if (url.indexOf("https://article.007575.xyz/") !== 0) return;
+          var li = document.createElement("li");
+          var a = document.createElement("a");
+          a.href = url;
+          a.textContent = title.textContent;
+          li.appendChild(a);
+          if (desc && desc.textContent) {
+            var p = document.createElement("p");
+            p.textContent = desc.textContent;
+            li.appendChild(p);
+          }
+          feed.appendChild(li);
+        });
+      })
+      .catch(function () {});
+  }
+
   // ---- boot ----------------------------------------------------------------
-  document.getElementById("year").textContent = new Date().getFullYear();
+  var yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
   buildFilters();
   fillTerminal();
   render();
+  loadArticles();
 })();

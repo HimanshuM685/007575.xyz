@@ -1,15 +1,15 @@
 # 007575.xyz
 
-A static sitemap for projects I host on `*.007575.xyz` subdomains. Pure HTML, CSS & JS — no build step, no framework, no tracking.
+A static sitemap for projects I host on `*.007575.xyz` subdomains. Pure HTML, CSS & JS: no build step, no framework, no tracking.
 
 ## Files
 
 | File          | Purpose                                            |
 | ------------- | -------------------------------------------------- |
 | `index.html`  | Page markup                                        |
-| `styles.css`  | All styling (dark default + light theme toggle)    |
+| `styles.css`  | All styling. Same design system as Lost Docs       |
 | `projects.js` | **The data** — edit this to add/remove projects    |
-| `script.js`   | Rendering, search, tag filters, theme, stats       |
+| `script.js`   | Project grid, search, tag filters, stats, latest Lost Docs articles |
 
 ## Adding a project
 
@@ -42,6 +42,15 @@ python3 -m http.server 8000
 
 - 🔍 Live search (press `/` to focus, `Esc` to clear)
 - 🏷️ Tag filtering
-- 🌗 Dark / light theme (remembered)
 - 📱 Responsive grid
 - ♿ Respects `prefers-reduced-motion`
+
+## Design system
+
+Shared with Lost Docs (`article.007575.xyz`, repo `lost-docs`): ink `#101615` masthead and footer, white canvas, teal `#007575` section mastheads, one highlighter `#e8f26a`. Fonts: Bricolage Grotesque (headlines), Hanken Grotesk (text and UI), JetBrains Mono (terminal and code), loaded from Google Fonts. Square corners everywhere. When you change tokens here, change them in Lost Docs (`src/app/globals.css`) too.
+
+## Links to Lost Docs
+
+- Header nav has **Articles**, the footer has all four topics and the RSS feed, and every page head has the RSS `alternate` link.
+- The "Articles" section on the home page always shows static topic links (crawlable). `script.js` also fetches `https://article.007575.xyz/rss.xml` and lists the 3 newest articles if the feed loads. Failure is silent.
+- The notes under `notes/` are short versions of the first Lost Docs articles. Once those are published, link each note to its longer version.
